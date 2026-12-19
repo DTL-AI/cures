@@ -123,7 +123,11 @@ svg .l{font:11px/1 system-ui,sans-serif;fill:var(--ink)}svg .v{font:10px/1 ui-mo
 .cmp-axis i{position:absolute;top:0;transform:translateX(-50%);font-size:10px;color:var(--mut);font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .cmp-row{display:grid;grid-template-columns:240px 1fr 54px;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
 .cmp-lbl{font-size:12.5px;line-height:1.35;max-height:2.7em;overflow:hidden}
-.cmp-bars{display:flex;flex-direction:column;gap:4px}
+.cmp-bars{display:flex;flex-direction:column;gap:4px;position:relative}
+.cmp-bars.gain::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);z-index:1}
+.track.g .v{left:calc(100% + 6px)}
+.track.g.ng .v{left:auto;right:calc(100% + 6px)}
+.cmp-axis .zero{font-weight:700;color:var(--ink)}
 .track{height:11px;border-radius:2px;position:relative;min-width:2px}
 .track.a{background:var(--acc)}
 .track.b{background:var(--brand)}
@@ -189,12 +193,13 @@ Digital Intelligence Engineering Lab (DTL-AI), Morgan State University.</p>
 <div><label id="cmpMLabel">Measure</label><div class="cmp-meas" role="group" aria-labelledby="cmpMLabel">
 <button type="button" class="mbtn" data-m="post" aria-pressed="true">Post</button>
 <button type="button" class="mbtn" data-m="pre" aria-pressed="false">Pre</button>
+<button type="button" class="mbtn" data-m="gain" aria-pressed="false">Gain (post &minus; pre)</button>
 </div></div>
 <div style="min-width:0"><button type="button" class="mbtn" id="cmpShare">Copy link</button></div>
 </div>
 <div id="cmpLegend" style="margin-top:12px"></div>
 <div id="cmpOut" aria-live="polite"></div>
-<p class="cmp-notes">Footnotes: <b>†</b> the bar's source does not publish per-item respondent counts for this measure (block-mean tables report the mean alone), so the bar shows the published mean without an n. <b>‡</b> n/c = not collected: this source never fielded this item; it is not a zero, never enters a delta, and is excluded from comparable counts. <b>§</b> n/a = delta undefined: one side of the pair lacks a value for this measure, and delta requires both.</p>
+<p class="cmp-notes">Footnotes: <b>†</b> the bar's source does not publish per-item respondent counts for this measure (block-mean tables report the mean alone), so the bar shows the published mean without an n. <b>‡</b> n/c = not collected: this source never fielded this item; it is not a zero, never enters a delta, and is excluded from comparable counts. <b>§</b> n/a = delta undefined: one side of the pair lacks a value for this measure, and delta requires both. <b>Gain</b> = a source's own post minus its own pre on the same item (never a cross-source subtraction); bars diverge from a centered zero, n is not shown because respondents are not paired across administrations, and items without both blocks are n/c. For the MCC pool the pre block asked pre-course <i>availability</i> of each course element, so its course-element gain reads as gained-rating minus availability.</p>
 </div>
 <!-- AUTO:compare -->
 <!-- /AUTO:compare -->
@@ -312,45 +317,59 @@ function has(slug){return IS.sources.some(function(s){return s.slug===slug})}
 var a=has(q.get("a"))?q.get("a"):(has("benchmark")?"benchmark":IS.sources[0].slug);
 var b=has(q.get("b"))&&q.get("b")!==a?q.get("b"):IS.sources.filter(function(s){return s.slug!==a})[0].slug;
 selA.value=a;selB.value=b;
-function get(it,slug,m){var d=it.v[slug];return d&&d[m]?d[m]:null}
-function avail(m){return IS.items.some(function(it){return get(it,selA.value,m)&&get(it,selB.value,m)})}
+function get(it,slug,m){var d=it.v[slug];if(!d)return null;
+if(m!=="gain")return d[m]?d[m]:null;
+return(d.post&&d.pre)?[d.post[0]-d.pre[0]]:null}
+function avail(m){if(m==="gain")return IS.items.some(function(it){return get(it,selA.value,"gain")||get(it,selB.value,"gain")});
+return IS.items.some(function(it){return get(it,selA.value,m)&&get(it,selB.value,m)})}
 if(!avail(M))M=["post","pre","gain"].filter(avail)[0]||"post";
 function bar(v,n,scale,cls){
 var t=document.createElement("div");t.className="track "+cls+(v/scale>0.36?" in":"");t.style.width=Math.max(1.2,v/scale*100).toFixed(1)+"%";
 var s=document.createElement("span");s.className="v";s.textContent=v.toFixed(2)+(n?" (n="+n+")":"");if(!n){var f=document.createElement("sup");f.className="fn";f.textContent="†";s.appendChild(f);}t.appendChild(s);return t}
 function miss(){var t=document.createElement("div");t.className="track miss";var s=document.createElement("span");s.className="v";s.textContent="n/c";var f=document.createElement("sup");f.className="fn";f.textContent="‡";s.appendChild(f);t.appendChild(s);return t}
+function barG(v,G,cls){var t=document.createElement("div");t.className="track g "+cls;
+var w=Math.max(0.8,Math.abs(v)/G*50);t.style.width=w.toFixed(1)+"%";
+t.style.left=(v>=0?"50%":(50-w).toFixed(1)+"%");
+if(v<0)t.classList.add("ng");
+var s=document.createElement("span");s.className="v";
+s.textContent=(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);t.appendChild(s);return t}
+function gainScale(rows,pct){var mx=0;rows.forEach(function(it){[selA.value,selB.value].forEach(function(sl){var g=get(it,sl,"gain");if(g)mx=Math.max(mx,Math.abs(g[0]))})});
+var steps=pct?[5,10,20,25,50,100]:[0.25,0.5,1,1.5,2,3,4];
+for(var i=0;i<steps.length;i++)if(steps[i]>=mx)return steps[i];return steps[steps.length-1]}
+function gs(v,pct){return pct?String(Math.round(v)):String(parseFloat(v.toFixed(2)))}
 function render(){
 Array.prototype.forEach.call(document.querySelectorAll(".cmp-meas .mbtn"),function(b){b.setAttribute("aria-pressed",b.dataset.m===M);b.disabled=!avail(b.dataset.m)});
 var la="",lb="";IS.sources.forEach(function(s){if(s.slug===selA.value)la=s.label;if(s.slug===selB.value)lb=s.label});
 legend.innerHTML="";
 [[la,"la"],[lb,"lb"]].forEach(function(x){var e=document.createElement("span");e.className=x[1];e.textContent=x[0];legend.appendChild(e)});
-var meta=document.createElement("span");meta.className="cmp-meta";meta.textContent=" Delta = B minus A. Axis: published scale (0-5; percent sections 0-100).";legend.appendChild(meta);
+var meta=document.createElement("span");meta.className="cmp-meta";meta.textContent=M==="gain"?" Δ = B minus A. Gain = each source's own post − pre; axis is symmetric around 0.":" Delta = B minus A. Axis: published scale (0-5; percent sections 0-100).";legend.appendChild(meta);
 out.innerHTML="";var tot=0;
 IS.sections.forEach(function(sec){
 var rows=IS.items.filter(function(it){return it.sec===sec.name&&(it.v[selA.value]||it.v[selB.value])});
 if(!rows.length)return;
-var scale=(sec.name==="stem_intent"||sec.name==="degree_aspirations")?100:5;
-var both=rows.filter(function(it){return get(it,selA.value,M)&&get(it,selB.value,M)}).length;tot+=both;
+var pct=(sec.name==="stem_intent"||sec.name==="degree_aspirations");var scale=pct?100:5,G=M==="gain"?gainScale(rows,pct):0;
+var both=rows.filter(function(it){var x=get(it,selA.value,M),y=get(it,selB.value,M);return M==="gain"?(x||y):(x&&y)}).length;tot+=both;
 var h=document.createElement("h3");h.className="cmp-sec";h.textContent=sec.title+" ";
 var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable)";h.appendChild(cnt);out.appendChild(h);
 if(both===0){var z=document.createElement("p");z.className="cmp-meta";z.textContent="No values on both sides for this measure: one or both selections lack this section's mean measures (counts-only or absent from that source). Coverage is listed in the Sections table above; absence is not zero.";out.appendChild(z);}
 var axisw=document.createElement("div");axisw.className="cmp-scale";
 var axis=document.createElement("div");axis.className="cmp-axis";
-(scale===100?[25,50,75,100]:[1,2,3,4,5]).forEach(function(t){var i=document.createElement("i");i.style.left=(t/scale*100)+"%";i.textContent=t;axis.appendChild(i)});
+if(M==="gain"){[[-G,-G],[G/2*-1,-G/2],[0,0],[G/2,G/2],[G,G]].forEach(function(t){var i=document.createElement("i");i.style.left=((t[1]+G)/(2*G)*100)+"%";i.textContent=(t[1]<0?"−":t[1]>0?"+":"")+gs(Math.abs(t[1]),pct);if(t[1]===0)i.className="zero";axis.appendChild(i)})}
+else (scale===100?[25,50,75,100]:[1,2,3,4,5]).forEach(function(t){var i=document.createElement("i");i.style.left=(t/scale*100)+"%";i.textContent=t;axis.appendChild(i)});
 axisw.appendChild(axis);out.appendChild(axisw);
 rows.forEach(function(it){
 var row=document.createElement("div");row.className="cmp-row";
 var lbl=document.createElement("div");lbl.className="cmp-lbl";lbl.textContent=it.label;lbl.title=it.label;
-var bars=document.createElement("div");bars.className="cmp-bars";
+var bars=document.createElement("div");bars.className="cmp-bars"+(M==="gain"?" gain":"");
 var av=get(it,selA.value,M),bv=get(it,selB.value,M);
-bars.appendChild(av?bar(av[0],av[1],scale,"a"):miss());
-bars.appendChild(bv?bar(bv[0],bv[1],scale,"b"):miss());
+bars.appendChild(av?(M==="gain"?barG(av[0],G,"a"):bar(av[0],av[1],scale,"a")):miss());
+bars.appendChild(bv?(M==="gain"?barG(bv[0],G,"b"):bar(bv[0],bv[1],scale,"b")):miss());
 var d=document.createElement("div");d.className="cmp-d";
 if(av&&bv){var dv=bv[0]-av[0];d.textContent=(dv>0?"+":"")+dv.toFixed(2);if(dv>0.05)d.className="cmp-d pos";else if(dv<-0.05)d.className="cmp-d neg"}
 else{d.textContent="n/a";var f=document.createElement("sup");f.className="fn";f.textContent="§";d.appendChild(f);}
 row.appendChild(lbl);row.appendChild(bars);row.appendChild(d);out.appendChild(row)})});
 if(!tot)out.innerHTML='<p class="cmp-meta">No shared items for this pair on this measure. Try another measure or pair.</p>';
-else{var p=document.createElement("p");p.className="cmp-meta";p.textContent=tot+" items comparable between the two selections on "+M+" means.";out.insertBefore(p,out.firstChild)}
+else{var p=document.createElement("p");p.className="cmp-meta";p.textContent=tot+" items comparable between the two selections "+(M==="gain"?"on gain (each source's own post − pre).":"on "+M+" means.");out.insertBefore(p,out.firstChild)}
 history.replaceState(null,"","?a="+selA.value+"&b="+selB.value+"&m="+M)}
 selA.onchange=selB.onchange=function(){if(selA.value===selB.value)selB.value=IS.sources.filter(function(s){return s.slug!==selA.value})[0].slug;
 if(!avail(M))M=["post","pre","gain"].filter(avail)[0];render()};
