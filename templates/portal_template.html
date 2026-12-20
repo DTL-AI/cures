@@ -350,7 +350,9 @@ if(!rows.length)return;
 var pct=(sec.name==="stem_intent"||sec.name==="degree_aspirations");var scale=pct?100:5,G=M==="gain"?gainScale(rows,pct):0;
 var both=rows.filter(function(it){var x=get(it,selA.value,M),y=get(it,selB.value,M);return M==="gain"?(x||y):(x&&y)}).length;tot+=both;
 var h=document.createElement("h3");h.className="cmp-sec";h.textContent=sec.title+" ";
-var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable)";h.appendChild(cnt);out.appendChild(h);
+var un=sec.name==="reasons"?"respondent counts":(pct?"percentage points":"scale points, 1–5");
+var up=M==="gain"&&sec.name!=="reasons"?"gain in ":(sec.name==="reasons"?"":"mean in ");
+var cnt=document.createElement("span");cnt.className="cmp-cnt";cnt.textContent="("+both+" of "+rows.length+" comparable · "+up+un+")";h.appendChild(cnt);out.appendChild(h);
 if(both===0){var z=document.createElement("p");z.className="cmp-meta";z.textContent="No values on both sides for this measure: one or both selections lack this section's mean measures (counts-only or absent from that source). Coverage is listed in the Sections table above; absence is not zero.";out.appendChild(z);}
 var axisw=document.createElement("div");axisw.className="cmp-scale";
 var axis=document.createElement("div");axis.className="cmp-axis";
