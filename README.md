@@ -211,7 +211,7 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 | Version | Date | Contents | DOI |
 |---|---|---|---|
 | v1.0.0 | 2026-12-16 | Initial release: national benchmark + Yan comparator, shared schema | [10.5281/zenodo.25313232](https://doi.org/10.5281/zenodo.25313232) |
-| v1.1.0 | 2026-12-19 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/`; portal split into ecosystem home + dataset portal; uniform `pre_mean`/`post_mean` measure names and per-file construct notes | version DOI assigned at publication (concept: [10.5281/zenodo.25313231](https://doi.org/10.5281/zenodo.25313231)) |
+| v1.1.0 | 2026-12-19 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/`; portal split into ecosystem home + dataset portal; uniform `pre_mean`/`post_mean` measure names and per-file construct notes | [10.5281/zenodo.25435709](https://doi.org/10.5281/zenodo.25435709) |
 
 This repository was created as `cure-survey-benchmark-data`; GitHub redirects the old
 name to [`DTL-AI/cures`](https://github.com/DTL-AI/cures).
