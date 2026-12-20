@@ -44,8 +44,13 @@ You should receive an acknowledgement within 7 days. Please include:
 1. Acknowledgement and triage within 7 days.
 2. Fix or mitigation committed to `main`; a new tagged release follows when a
    published dataset is affected (Zenodo version bump, so the corrected files
-   get a fresh DOI).
+   get a fresh DOI). Published Zenodo versions are immutable snapshots with
+   file checksums; we correct forward through new versions, never by silent
+   edits to a released DOI.
 3. Reporter credited in the release notes unless they prefer anonymity.
+   Data-integrity reports may be held under embargo until a corrected release
+   is published; say so in your report and we will coordinate disclosure
+   timing with you.
 
 ## Out of Scope
 

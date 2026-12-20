@@ -12,12 +12,14 @@ the people who produce or read it.
   on ink, accents, chart series) is checked against WCAG contrast ratios before
   it ships; the palette roles and their measured ratios are documented in the
   portal design notes.
-- **Flat, plain visuals.** No gradients, glows, pulsing or motion-dependent
-  information; meaning never lives in animation alone.
-- **Semantic, keyboard-operable pages.** The dataset compare view is a single
-  self-contained HTML file: real `<table>` markup for every comparison and
-  native `<select>`/`<button>` controls, which are keyboard-operable by
-  default; no hover-only affordances.
+- **Decorative only, never load-bearing.** Gradients and shadows on these pages are
+  decoration; no information is conveyed by color, motion, or position alone, and
+  `prefers-reduced-motion` is honored site-wide.
+- **Semantic, keyboard-operable pages.** Every page carries a skip link and a visible
+  focus ring on all interactive elements. The dataset compare view is a single
+  self-contained HTML file: real `<table>` markup for every comparison and native
+  `<select>`/`<button>` controls, which are keyboard-operable by default; no hover-only
+  affordances.
 - **Text equivalents for graphics.** SVG chart marks carry titles, and the
   dataset page restates every charted number in semantic tables (inventory and
   compare views); the raw CSVs remain the authoritative text form.
@@ -36,9 +38,10 @@ the people who produce or read it.
 
 ## Known limitations
 
-- The three SVG benchmark charts on the portal home are decorative summaries;
-  their underlying numbers are available as tables on the dataset page and as
-  raw CSVs. If you need a chart in tabular form elsewhere, open an issue.
+- The SVG charts in the dataset portal (Charts section) are decorative summaries;
+  their underlying numbers are available as tables on the same page (Block means,
+  Compare) and as raw CSVs. If you need a chart in tabular form elsewhere, open an
+  issue.
 - The survey collection app (Google Forms / Apps Script route) inherits
   Google's accessibility posture; we cannot fix it from this repository.
 - Word-label response scales (e.g. Strongly Disagree…Strongly Agree) are mapped

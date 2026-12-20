@@ -48,6 +48,23 @@ comments, commits, code, wiki edits, issues, and other contributions that are
 not aligned to this Code of Conduct, and will communicate reasons for
 moderation decisions when appropriate.
 
+## Norms specific to this project
+
+This community handles research data about real students and real courses. On top
+of the standards above:
+
+- **Provenance is a fact, not a style choice.** Describe what was actually
+  collected: administration window, response scale wording, matched versus
+  unmatched designs. If you are unsure how something was collected, write "not
+  documented" rather than a plausible reconstruction.
+- **Student data is not a debate topic.** Review discussions concern aggregates,
+  schema, and methods. Requests for individual-level responses, attempts to
+  identify small-cell respondents, or speculation about who contributed data are
+  code of conduct matters, not methodological disagreement.
+- **Contributors own their numbers.** Corrections are welcome and expected;
+  a correction to a contributed administration is a contribution, not an
+  accusation.
+
 ## Scope
 
 This Code of Conduct applies within all community spaces, and also applies when
@@ -60,7 +77,9 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-yuhan.jiang@morgan.edu. All complaints will be reviewed and investigated
+yuhan.jiang@morgan.edu, or privately through
+[GitHub security advisories](https://github.com/DTL-AI/cures/security/advisories/new)
+if you prefer not to use e-mail. All complaints will be reviewed and investigated
 promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
