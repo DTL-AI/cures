@@ -34,6 +34,7 @@ header{border-bottom:1px solid var(--line);position:sticky;top:0;background:colo
 .bar .nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .bar .nav a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:8px}
 .bar .nav a:hover{color:var(--ink);background:var(--acc-soft);text-decoration:none}
+.bar .nav a.on{color:var(--acc);background:var(--acc-soft);text-decoration:none}
 .btn{display:inline-block;background:var(--acc);color:var(--bg) !important;border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px}
 .btn:hover{filter:brightness(1.07);text-decoration:none}
 .btn.ghost{background:transparent;color:var(--acc) !important;border:1px solid var(--acc)}
@@ -89,10 +90,11 @@ details p{margin:12px 0 0;color:var(--mut);font-size:14.5px}
 <header><div class="wrap bar">
 <a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
 <span class="chip">Community</span>
-<nav class="nav">
-<a href="../#ecosystem">Ecosystem</a>
+<nav class="nav" aria-label="CURESuite">
+<a href="../">Ecosystem</a>
 <a href="../dataset/">Dataset</a>
 <a href="../survey/">Survey</a>
+<a href="../community/" class="on" aria-current="page">Community</a>
 <a class="btn ghost sm" href="https://github.com/DTL-AI/cures">GitHub</a>
 </nav>
 </div></header>
