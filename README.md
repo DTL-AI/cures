@@ -223,7 +223,7 @@ requested. Third-party terms: Grinnell instruments CC BY-NC-SA 4.0; Yan et al. Â
 cite by DOI. Course designs and instructional materials: CC BY-NC-SA 4.0.
 
 Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* [Dataset].
-Zenodo. <https://doi.org/10.5281/zenodo.25313231> (concept DOI â€” always resolves
+Zenodo. <https://doi.org/10.5281/zenodo.25313231> (concept DOI, always resolving
 to the latest version). (The Zenodo record keeps the descriptive title; CURESuite
 is the community brand.)
 
