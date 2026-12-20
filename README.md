@@ -9,7 +9,6 @@
 Ecosystem home: <https://dtl-ai.github.io/cures/> ·
 Dataset portal: <https://dtl-ai.github.io/cures/dataset/> ·
 Concept DOI (always latest): <https://doi.org/10.5281/zenodo.25313231> ·
-Latest release v1.0.0: <https://doi.org/10.5281/zenodo.25313232> ·
 Author: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a> — Digital Intelligence Engineering Lab (DTL-AI), Morgan State University
 
 A community-contributed comparison dataset for Course-Based Undergraduate Research
@@ -223,8 +222,9 @@ under CC-BY 4.0 (see [LICENSE](LICENSE.md)), with attribution to the sources abo
 requested. Third-party terms: Grinnell instruments CC BY-NC-SA 4.0; Yan et al. © ASCE,
 cite by DOI. Course designs and instructional materials: CC BY-NC-SA 4.0.
 
-Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* (v1.0.0) [Dataset].
-Zenodo. <https://doi.org/10.5281/zenodo.25313231>. (The Zenodo record keeps the
-descriptive title; CURESuite is the community brand.)
+Recommended citation: Jiang, Y. (2026). *CURE Survey Dataset* [Dataset].
+Zenodo. <https://doi.org/10.5281/zenodo.25313231> (concept DOI — always resolves
+to the latest version). (The Zenodo record keeps the descriptive title; CURESuite
+is the community brand.)
 
 Part of [CURESuite](https://dtl-ai.github.io/cures/).
