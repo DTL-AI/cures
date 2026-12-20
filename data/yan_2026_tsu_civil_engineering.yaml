@@ -4,6 +4,7 @@ discipline: "civil and architectural engineering"
 course_level: undergraduate
 term: "Fall 2023 and Spring 2024 (five courses)"
 instrument_version: "CURE survey (Lopatto & Jaworski), as administered by Yan et al. 2026"
+scale_note: "course elements reported post-course only; the paper's n_pre=159 shows a pre-survey was administered, but no CE pre means appear in the accessible tables (full text paywalled — a pre CE table cannot be ruled out; treated as not reported)"
 irb_status: "not reported in source; redistributed as published aggregate statistics"
 n_pre: 159                                 # pre-survey respondents
 n_post: 81                                 # post-survey respondents (unmatched tests)

@@ -10,4 +10,4 @@ n_post: 210
 license: "CC-BY-4.0"
 contact: "yjiang@morgan.edu (curator)"
 provenance: "Thu, Y. M., French, L. B., Hersh, B. M., Nelson, M. K., & Whitenack, L. B. (2021). ICB 61(3):944-956, doi 10.1093/icb/icab128; Supplement 2 (File009)"
-scale_note: "post-course means only; the supplement's STDEV columns are not ingested (values consistent with standard errors, not item SDs)"
+scale_note: "post-course means only; the supplement's STDEV columns are not ingested (values consistent with standard errors, not item SDs). CE/attitude pre-course scores were collected but not reported: the paper states 'For Course Elements and Attitudes about Science, only post-course scores were used' (raw data available on request from the corresponding author)"

@@ -15,7 +15,10 @@ scale_note: >-
   Word-label exports mapped ordinally: attitudes and overall 1-5 (strongly
   disagree to strongly agree); course elements None=1, Little=2, Some=3,
   Much=4, Extensive=5 (survey scale: none to extensive); learning gains 1-5.
-  All responses complete (38/38 pre, 32/32 post block cells).
+  All responses complete (38/38 pre, 32/32 post block cells). Course elements
+  were administered post-course only (pre form contains no CE block — verified
+  against raw exports); post block wording was 'Post-Course Achievements in
+  Course Elements', none to extensive.
   STEM Major Intention and degree aspirations added 2026-12-19 from the same
   administration (both forms; pre n=38, post n=32); zero counts there are true
   zeros for administered options, not missing data.
