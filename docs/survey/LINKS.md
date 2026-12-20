@@ -75,3 +75,34 @@ exposes them. Export -> converter handles the headers either way.
 The static web app at `https://dtl-ai.github.io/cures/survey/` collects the
 same instrument without Google Forms (see `GOOGLE-SHEET-SETUP.md`); adopters
 may use either route and still contribute to the dataset.
+
+## URL contract (ecosystem-wide)
+
+Every CURESuite page takes its state from the query string. Two conventions
+coexist on purpose: the survey app speaks **semantic** params (an instructor
+can read them in a shared link), the dataset compare view speaks **opaque**
+params (short, shareable, stable across data changes).
+
+Survey app (`/cures/survey/`):
+
+| Param | Meaning |
+|---|---|
+| `form` | `pre` \| `post` selects the instrument; absent = pick-your-mode landing |
+| `course` | course label shown in the H1 and used in the storage key |
+| `term` | term label shown in the header chip and used in the storage key |
+| `demo` | `1` = preview flag: stores locally as usual, sends only with a collect URL; header chip reads "demo preview" |
+| `kiosk` | `1` = device/kiosk mode for a shared collection device |
+| `admin` | `1` = instructor collection-admin view (stored-response count, download, wipe) |
+| `collect` | URL override for the collector endpoint; specs normally carry `collect_url` |
+| `ext` | extension spec JSON name under `spec/` (custom blocks), sanitized |
+
+Dataset compare view (`/cures/dataset/`):
+
+| Param | Meaning |
+|---|---|
+| `a` | administration slug for column A |
+| `b` | administration slug for column B |
+| `m` | measure family filter (`gain`, etc.) |
+
+Portal home (`/cures/`) and the community page take no state params; their nav
+anchors are in-page fragments only.

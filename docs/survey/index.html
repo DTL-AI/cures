@@ -4,19 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CURE course survey</title>
+<title>CURE course survey : CURESuite</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dtl-ai.github.io/cures/survey/">
+<meta property="og:title" content="CURE course survey, CURESuite">
+<meta property="og:description" content="The standard CURE survey (Lopatto/Jaworski, Grinnell College), browser-collected and openly documented; part of the CURESuite ecosystem.">
+<meta property="og:image" content="../og-image.png">
 <link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
 <style>
-  :root {
-    --bg: #faf9f7; --card: #fffdf9; --ink: #1a1a18; --muted: #6b6a66;
-    --line: #e4e1da; --acc: #0e6f5c; --acc-soft: #e3efec; --brand: #ff6a1f;
-    --err: #b42318; --on-acc: #fffdf9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#17171a; --card:#1f1f22; --ink:#ece9e2; --muted:#a3a19b;
-            --line:#33333a; --acc:#4cc2a8; --acc-soft:#20332e; --err:#ff8b7a;
-            --on-acc:#101413; }
-  }
+  :root { --muted: var(--mut); --err: #b42318; --on-acc: #fffdf9; }
+  @media (prefers-color-scheme: dark) { :root { --err: #ff8b7a; --on-acc: #101413; } }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
+  .bar { display:flex; align-items:center; gap:16px; padding:12px 16px; flex-wrap:wrap;
+         max-width:720px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); }
+  .brand .mark svg { width:26px; height:26px; color:var(--acc); display:block; }
+  .wordmark { font:700 16px system-ui, sans-serif; color:var(--ink); }
+  nav.nav { display:flex; gap:12px; flex-wrap:wrap; margin-left:auto; }
+  nav.nav a { color:var(--acc); text-decoration:none; font:600 14px/1 system-ui, sans-serif; }
+  nav.nav a:hover { text-decoration:underline; }
+  .chip { display:inline-block; font:12px/1 system-ui,sans-serif; border:1px solid var(--line);
+          border-radius:999px; padding:8px 12px; color:var(--muted); margin:0; }
+  .skip { position:absolute; left:-9999px; }
+  .skip:focus { left:8px; top:8px; z-index:20; background:var(--card); color:var(--ink);
+                padding:8px 12px; border:1px solid var(--line); border-radius:8px; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.55 Georgia, 'Times New Roman', serif; }
@@ -81,7 +93,19 @@
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
+<span class="chip" id="chip">course survey</span>
+<nav class="nav" aria-label="CURESuite">
+<a href="../">Home</a>
+<a href="../dataset/">Dataset</a>
+<a href="../community/">Community</a>
+<a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>
+<a href="https://github.com/DTL-AI/cures">Repo</a>
+</nav>
+</div></header>
+<main id="main">
   <div class="progress" id="progress"></div>
   <div id="app"><p>Loading the survey…</p></div>
   <p class="trust">Respondents are never asked to sign in; responses stay anonymous
@@ -89,11 +113,7 @@
   <footer>Instrument: CURE survey (Lopatto/Jaworski, Grinnell College),
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
   Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-  Morgan State University.
-  <nav aria-label="CURESuite navigation"><a href="../index.html">portal home</a> ·
-  <a href="../dataset/index.html">dataset</a> ·
-  <a href="https://sure.sites.grinnell.edu/cure-survey/">instrument</a> ·
-  <a href="https://github.com/DTL-AI/cures">repo</a></nav></footer>
+  Morgan State University. Build 20261219a.</footer>
 </main>
 <script>
 "use strict";
@@ -109,6 +129,9 @@ const ADMIN = P.get("admin") === "1";
 const COLLECT = P.get("collect") || null;   // URL override for testing; specs use collect_url
 const DEMO = P.get("demo") === "1";         // preview flag: stores locally as usual; sends only if a collect URL is present
 const FORMSET = P.get("form");              // absent -> pick-your-mode landing
+const chipEl = document.getElementById("chip");
+if (chipEl) chipEl.textContent = DEMO ? "demo preview"
+  : (TERM && TERM !== "term" ? TERM : "course survey");
 const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
 
 const $ = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
