@@ -204,9 +204,8 @@ SECNAMES = {"attitudes": "Attitudes toward science",
             "reasons": "Reasons for enrolling",
             "overall": "Course overall",
             "degree_aspirations": "Degree aspirations"}
-MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",
-             "pre_mean": "pre",  # MCC course-elements pre-course availability:
-                                            # the source's own pre time point (see portal note)
+MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",  # CE pre = incoming experience level,
+                                                # post = self-rated gain; paired per item (see scale notes)
              "post_gain_mean": "post",  # legacy name = post-course rating (course elements)
              "cure_mean": "post",       # benchmark learning-gains CURE-cohort mean: the same
                                         # post-course gain rating under its cohort name;

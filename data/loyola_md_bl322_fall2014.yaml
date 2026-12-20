@@ -4,6 +4,7 @@ discipline: "biology (course-based undergraduate research experience)"
 course_level: "lower-division introductory biology (BL 322)"
 term: "Fall 2014 report (data collection window June 1, 2014 - January 6, 2015)"
 instrument_version: "standard Lopatto CURE survey (22 attitudes, 25 course elements, 21 benefits, 10 reasons, 4 overall)"
+scale_note_append: "course_elements pairing: pre_mean = incoming experience level (none/little/some/much/extensive), post_mean = self-rated gain (no/very small -> very large); same 25 items paired per item_key but distinct constructs per the official Grinnell instrument"
 irb_status: "n/a - published aggregate report; no individual-level data"
 n_pre: 22
 n_post: 21

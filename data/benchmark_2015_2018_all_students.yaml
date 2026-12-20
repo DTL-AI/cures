@@ -4,6 +4,7 @@ discipline: multi
 course_level: undergraduate
 term: "Jan 2015 - May 2018 administration window"
 instrument_version: "CURE survey (Lopatto & Jaworski), national benchmark statistics"
+scale_note_append: "course_elements pairing: pre_mean = incoming experience level (none/little/some/much/extensive), post_mean = self-rated gain (no/very small -> very large); same 25 items paired per item_key but distinct constructs per the official Grinnell instrument"
 irb_status: "third-party published benchmark; redistributed as published aggregate statistics"
 n_pre: 24250                               # pre-survey respondents
 n_post: 17168                              # post-survey respondents; 18,062 matched pre/post

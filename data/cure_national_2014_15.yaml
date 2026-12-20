@@ -4,6 +4,7 @@ discipline: "all disciplines"
 course_level: "undergraduate"
 term: "data collection window June 1, 2014 - January 6, 2015"
 instrument_version: "standard Lopatto CURE survey (same blocks as the 2015-2018 benchmark)"
+scale_note_append: "course_elements pairing: pre_mean = incoming experience level (none/little/some/much/extensive), post_mean = self-rated gain (no/very small -> very large); same 25 items paired per item_key but distinct constructs per the official Grinnell instrument"
 irb_status: "n/a - published aggregate report; no individual-level data"
 n_pre: 5057                                # 'All Students' pre-course total (report header)
 n_post: 4962                               # 'All Students' post-course total (report header)
