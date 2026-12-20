@@ -184,6 +184,9 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
 
 ## Contributing
 
+Community page: <https://dtl-ai.github.io/cures/community/> (ways to contribute, review,
+credit, governance) · Questions: [GitHub Discussions](https://github.com/DTL-AI/cures/discussions).
+
 The dataset is designed to grow: any CURE-survey administration that uses the standard
 instrument can be contributed as an additional `source`. One administration per pull
 request.

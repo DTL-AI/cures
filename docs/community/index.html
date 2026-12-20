@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community : CURESuite</title>
+<meta name="description" content="CURESuite is built by the instructors who run CUREs. Contribute a survey administration, share a course design, propose vocabulary, or run analyses on the open benchmark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dtl-ai.github.io/cures/community/">
+<meta property="og:title" content="CURESuite Community">
+<meta property="og:description" content="Contribute survey data, course designs, and instructional materials to the open CURE benchmark.">
+<meta property="og:image" content="https://dtl-ai.github.io/cures/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css?v=2">
+<style>
+/* Hallmark · posture: restrained · modes: light+dark · nav: sticky top bar, brand + page links · footer: muted license paragraph · hero: centered serif display h1, tagline, two actions · surface: paper · theme: CURESuite warm-paper editorial, user-named brand */
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{font-family:var(--display);letter-spacing:-.015em}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:2px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.mark{display:inline-flex;width:26px;height:26px;color:var(--ink)}
+.wordmark{font-size:19px;font-weight:700;font-family:var(--display);letter-spacing:-.01em}
+.bar .nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.bar .nav a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:8px}
+.bar .nav a:hover{color:var(--ink);background:var(--acc-soft);text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:var(--bg) !important;border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px}
+.btn:hover{filter:brightness(1.07);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc) !important;border:1px solid var(--acc)}
+.btn.sm{padding:8px 12px;font-size:14px}
+.hero{padding:64px 0 8px;text-align:center;background:radial-gradient(800px 320px at 50% -120px,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%)}
+section[id]{scroll-margin-top:72px}
+h1{font-size:clamp(40px,6.4vw,58px);line-height:1.05;margin:16px 0 8px}
+.tag{font-size:19px;color:var(--mut);max-width:58ch;margin:0 auto}
+.hero .cta{margin:28px 0 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:44px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;font-family:var(--display);color:var(--acc);letter-spacing:-.01em}
+.stat span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+section{margin:48px 0}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px;max-width:66ch}
+.way{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.way:hover{transform:translateY(-2px)}
+.way .num{font:700 15px/34px ui-monospace,Menlo,monospace;width:36px;height:36px;text-align:center;border-radius:50%;background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc)}
+.way h3{font-family:var(--display);font-size:19px;margin:4px 0 4px;letter-spacing:-.01em}
+.way p{margin:0 0 12px;color:var(--mut);font-size:14.5px;max-width:72ch}
+.way .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;font:12px/1 system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--mut);margin:0 0 8px}
+.chip:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}
+.chip.acc{color:var(--acc);border-color:var(--acc)}
+.way.feature{border-color:var(--acc);border-width:1.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:0 0 12px;font-size:14.5px}
+.panel li:last-child{margin-bottom:0}
+.panel h3{font-family:var(--display);font-size:17px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.way{grid-template-columns:1fr}.way .num{margin-bottom:-8px}}
+.contrib{border-collapse:collapse;width:100%;font-size:14px}
+.contrib th,.contrib td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.contrib th{font:600 13px/1.4 system-ui,sans-serif;color:var(--mut)}
+.contrib td:first-child{font-weight:600;white-space:normal}
+.contrib td:last-child{color:var(--mut)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 20px;margin-bottom:12px}
+details summary{font-weight:600;font-size:15px;cursor:pointer}
+details p{margin:12px 0 0;color:var(--mut);font-size:14.5px}
+.band{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--acc-soft),transparent 60%),var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:16px;box-shadow:var(--shadow)}
+.band h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
+.band p{margin:0;color:var(--mut);font-size:14.5px;max-width:60ch}
+.foot{color:var(--mut);font-size:13.5px;padding:36px 0 48px;border-top:1px solid var(--line);margin-top:48px}
+.foot p{margin:4px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><div class="wrap bar">
+<a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
+<span class="chip">Community</span>
+<nav class="nav">
+<a href="../#ecosystem">Ecosystem</a>
+<a href="../dataset/">Dataset</a>
+<a href="../survey/">Survey</a>
+<a class="btn ghost sm" href="https://github.com/DTL-AI/cures">GitHub</a>
+</nav>
+</div></header>
+
+<div class="wrap" id="main">
+
+<section class="hero">
+<h1><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span>The community</h1>
+<p class="tag">CURESuite is maintained in the open and grows through contributions: survey
+administrations, course designs, instructional materials, and the analyses people run on
+top of them.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/DTL-AI/cures/discussions">Start a discussion</a>
+<a class="btn ghost" href="https://github.com/DTL-AI/cures/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
+</div>
+</section>
+
+<div class="stats" aria-label="Community at a glance">
+<div class="stat"><b>8</b><span>survey administrations,<br>from 7 sources</span></div>
+<div class="stat"><b>19</b><span>institutions in the largest<br>contributed multi-site pool</span></div>
+<div class="stat"><b>4</b><span>ways to contribute,<br>all through GitHub</span></div>
+<div class="stat"><b>0</b><span>paywalls, anywhere<br>in the ecosystem</span></div>
+</div>
+
+<section id="ways">
+<h2>Four ways in</h2>
+<p class="sub">You do not need an account beyond GitHub, and every technical check runs
+automatically on your pull request.</p>
+
+<div class="way feature">
+<div class="num">1</div>
+<div>
+<h3>Contribute a survey administration</h3>
+<p>Run a CURE and administered the standard CURE survey? Aggregate your pre and post
+results into one tidy CSV using the filling template, add a provenance note, and open a
+pull request. Merged administrations enter the next release and get their own row in the
+portal, with your name and affiliation in the record.</p>
+<div class="row">
+<a class="btn sm" href="https://github.com/DTL-AI/cures/blob/main/CONTRIBUTING.md">Contribution guide</a>
+<a class="chip" href="https://github.com/DTL-AI/cures/tree/main/templates">Templates</a>
+<a class="chip" href="https://github.com/DTL-AI/cures/blob/main/dictionary/items.json">Item vocabulary</a>
+</div>
+</div>
+</div>
+
+<div class="way">
+<div class="num">2</div>
+<div>
+<h3>Share a course design or materials</h3>
+<p>Teaching a CURE worth copying? Deposit the design, sequence, and rubrics with a DOI
+through Zenodo or your institutional repository, then open an issue or pull request to
+link it into the ecosystem layer. The first offering, a civil-engineering CURE at an HBCU,
+shows the pattern.</p>
+<div class="row">
+<a class="chip acc" href="https://doi.org/10.5281/zenodo.25314715">Example: 10.5281/zenodo.25314715</a>
+<a class="chip" href="https://github.com/DTL-AI/cures/issues/new">Propose a design</a>
+</div>
+</div>
+</div>
+
+<div class="way">
+<div class="num">3</div>
+<div>
+<h3>Propose changes to the shared vocabulary</h3>
+<p>The comparability of the dataset rests on one canonical item vocabulary. If an
+instrument block you use should become canonical, or a mapping looks wrong, open an issue
+with the instrument text and the rationale. Vocabulary changes are reviewed like data.</p>
+<div class="row">
+<a class="chip" href="https://github.com/DTL-AI/cures/issues/new?labels=vocabulary">Vocabulary issue</a>
+<a class="chip" href="https://github.com/DTL-AI/cures/blob/main/dictionary/items.json">dictionary/items.json</a>
+</div>
+</div>
+</div>
+
+<div class="way">
+<div class="num">4</div>
+<div>
+<h3>Use the data and report back</h3>
+<p>Run analyses, build teaching examples, or compare your course against the benchmark.
+Cite the dataset with its concept DOI and open an issue or discussion when you find an
+error, an ambiguity, or a comparison worth adding. Bug reports and corrections are
+contributions too.</p>
+<div class="row">
+<a class="chip acc" href="https://doi.org/10.5281/zenodo.25313231">Cite: 10.5281/zenodo.25313231</a>
+<a class="chip" href="https://github.com/DTL-AI/cures/discussions">Discussions</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="review">
+<h2>How review works</h2>
+<p class="sub">Every administration pull request is checked on three axes before it
+merges. The validator enforces the mechanical checks; the curator reviews the rest.</p>
+<div class="two">
+<div class="panel">
+<h3>What every submission is checked against</h3>
+<ul>
+<li><b>Schema conformance.</b> Long format, canonical <code>item_key</code> vocabulary,
+allowed measures per section. Fully automated in CI.</li>
+<li><b>Mapping sanity.</b> Your survey wording aligned item by item to canonical keys,
+auditable through your mapping file.</li>
+<li><b>Ethics attestation.</b> Aggregates only, an IRB exemption or approval recorded as
+the basis for release, small cells suppressed, no free text.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>What happens after merge</h3>
+<ul>
+<li>The dataset portal recomputes every chart and statistic from the merged CSVs on
+deploy. No hand-entered numbers.</li>
+<li>The next tagged release mints a new Zenodo version DOI automatically; the concept DOI
+keeps resolving to whatever is latest.</li>
+<li>You are listed in the readme and the sources dictionary, with the affiliation and
+ORCID iD you choose to provide.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="credit">
+<h2>Credit and ownership</h2>
+<div class="panel">
+<ul>
+<li>Contributed administration tables are licensed <b>CC BY 4.0</b>. You retain copyright
+of your aggregate tables.</li>
+<li>Each administration carries its own provenance file, so any figure in the portal can
+be traced to its source, term, and respondent counts.</li>
+<li>Multi-administration analyses that build on three or more contributed administrations
+will invite the contributing institutions to co-authorship.</li>
+<li>Curation and citation metadata are recorded in <code>CITATION.cff</code>; the dataset
+citation stays version-free through the concept DOI.</li>
+</ul>
+</div>
+</section>
+
+<section id="contributors">
+<h2>Who contributes today</h2>
+<p class="sub">Every administration in the current release and where it came from. The
+national rows anchor the benchmark; the course rows show the schema's range.</p>
+<table class="contrib">
+<tr><th>Administration</th><th>Source</th><th>In the dataset since</th></tr>
+<tr><td>National benchmark 2015 to 2018</td><td>Grinnell College CURE surveys, Lopatto &amp; Jaworski</td><td>v1.0.0</td></tr>
+<tr><td>Tennessee State University civil engineering CURE</td><td>Yan et al. 2026, ASCE J. Civ. Eng. Educ.</td><td>v1.0.0</td></tr>
+<tr><td>Biology CURE, Loyola University Maryland BL322</td><td>Institutional report, Fall 2014</td><td>v1.1.0</td></tr>
+<tr><td>National snapshot, 2014 to 2015</td><td>Faculty Survey of Undergraduate Research Experiences</td><td>v1.1.0</td></tr>
+<tr><td>Multi-institution biology CURE pool</td><td>Eddy et al. 2023 across 19 institutions</td><td>v1.1.0</td></tr>
+<tr><td>Biology CURE, Allegheny College FSBio 201</td><td>Thu et al. 2021 and institutional reports</td><td>v1.1.0</td></tr>
+<tr><td>National snapshot, 2014 to 2017</td><td>Faculty Survey of Undergraduate Research Experiences</td><td>v1.1.0</td></tr>
+<tr><td>Morgan State civil engineering CURE</td><td>DTL-AI, Fall 2026</td><td>v1.1.0</td></tr>
+</table>
+</section>
+
+<section id="conduct">
+<h2>Governance and conduct</h2>
+<div class="two">
+<div class="panel">
+<h3>Who curates</h3>
+<ul>
+<li>Curator: <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a>, Digital Intelligence
+Engineering Lab (DTL-AI), Morgan State University. The curator merges pull requests,
+enforces the ethics gate at review, and tags releases.</li>
+<li>Vocabulary and schema decisions follow open issues, not private channels. Open a
+proposal and argue it in public.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Ground rules</h3>
+<ul>
+<li>Participation follows the <a href="https://github.com/DTL-AI/cures/blob/main/CODE_OF_CONDUCT.md">Contributor Covenant Code of Conduct</a>.</li>
+<li>Disagreements about data or methods are welcome; they are settled with evidence in
+issues, not authority.</li>
+<li>Report conduct concerns to the maintainer e-mail address listed in the Code of
+Conduct.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="questions">
+<h2>Common questions</h2>
+<details>
+<summary>My course used a modified survey. Can I still contribute?</summary>
+<p>Yes, if the core instrument blocks you administered map to the canonical vocabulary.
+Share your wording in the mapping file and flag anything nonstandard in the provenance
+note. Institution-specific blocks stay in your own repository with their own DOI, linked
+from your administration metadata.</p>
+</details>
+<details>
+<summary>I only have post-course results. Is that usable?</summary>
+<p>Yes. Several published administrations report post-course means only, and they carry a
+provenance note explaining why. The schema uses <code>n</code> and <code>c</code> to mark
+cells not collected, so post-only rows never masquerade as zero gains.</p>
+</details>
+<details>
+<summary>My paper is not published yet. Can I deposit first?</summary>
+<p>Open a discussion first so we can think through embargo and scooping risk together.
+Anything merged here is public immediately; the ethics gate covers participant data, not
+your publication plans.</p>
+</details>
+<details>
+<summary>Who can merge a pull request?</summary>
+<p>The curator, after the CI checks and the three review axes pass. If a pull request
+stalls for more than two weeks, ping it in the thread or open a discussion. Silence is a
+bug, not a decision.</p>
+</details>
+</section>
+
+<section>
+<div class="band">
+<div>
+<h3>Bring your course into the benchmark</h3>
+<p>One tidy CSV and a provenance note. The template, the validator, and the reviewer
+checklist do the rest.</p>
+</div>
+<a class="btn" href="https://github.com/DTL-AI/cures/discussions/new">Say hello first</a>
+</div>
+</section>
+
+<footer class="foot">
+<p>Curated by <a href="https://www.yuhanjiang.com/">Yuhan Jiang</a>, Digital Intelligence
+Engineering Lab (DTL-AI), Morgan State University.</p>
+<p>Dataset CC BY 4.0. Course materials CC BY-NC-SA 4.0 unless noted. Survey
+instrument &copy; Grinnell College, linked not redistributed. Build 20261220a.</p>
+</footer>
+
+</div>
+</body>
+</html>

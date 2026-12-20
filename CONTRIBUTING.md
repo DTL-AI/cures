@@ -6,6 +6,10 @@ administration joins the comparison the moment it is merged and released, and th
 public portal recomputes every chart and statistic from the merged CSVs
 automatically — no hand-entered numbers anywhere.
 
+Questions about whether your data fits, embargo timing, or anything else: open a
+[GitHub Discussion](https://github.com/DTL-AI/cures/discussions) or see the
+[community page](https://dtl-ai.github.io/cures/community/).
+
 ## What a contribution is
 
 Three files under `data/`, plus one mapping file:
