@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a">
 <meta name="robots" content="noindex">
 <title>CURE course survey : CURESuite</title>
 <meta property="og:type" content="website">
@@ -18,8 +20,9 @@
   :root { --muted: var(--mut); --err: #b42318; --on-acc: #fffdf9; --qr-bg: #fffdf9; --bar-h: 52px; }
   @media (prefers-color-scheme: dark) { :root { --err: #ff8b7a; --on-acc: #101413; } }
   html, body { overflow-x:clip; }
-  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
-  .bar { display:flex; align-items:center; gap:12px; padding:12px 20px; flex-wrap:wrap;
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5;
+           background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); }
+  .bar { display:flex; align-items:center; gap:16px; padding:12px 20px; flex-wrap:wrap;
          max-width:1020px; margin:0 auto; }
   .brand { display:flex; align-items:center; gap:2px; text-decoration:none; color:var(--ink); }
   .brand:hover { text-decoration:none; }
@@ -41,7 +44,7 @@
   main { max-width: 720px; margin:0 auto; padding:24px 20px 96px; }
   h1, h2 { font-family:var(--display), Georgia, serif; letter-spacing:-.015em;
            text-wrap:balance; }
-  h1 { font-size:clamp(30px,4.6vw,38px); line-height:1.08; margin:16px 0 8px; }
+  h1 { font-size:clamp(38px,6vw,52px); line-height:1.08; margin:12px 0 12px; }
   h2 { font-size:21px; margin:0 0 4px; }
   .sub { color:var(--muted); font-size:14.5px; margin:0 0 20px; max-width:66ch; }
   .card { background:var(--card); border:1px solid var(--line);
