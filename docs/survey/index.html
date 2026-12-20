@@ -8,6 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dtl-ai.github.io/cures/survey/">
 <meta property="og:title" content="CURE course survey, CURESuite">
+<meta name="description" content="Configure and run the standard CURE course survey: pre and post forms, Google Forms or in-app collection, anonymous responses, open aggregates.">
 <meta property="og:description" content="The standard CURE survey (Lopatto/Jaworski, Grinnell College), browser-collected and openly documented; part of the CURESuite ecosystem.">
 <meta property="og:image" content="../og-image.png">
 <link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
@@ -16,29 +17,35 @@
 /* Hallmark · posture: restrained · modes: light+dark · nav: sticky top bar, brand + page links · footer: muted license paragraph · hero: pre/post picker cards, instructor routes below · surface: paper · theme: CURESuite warm-paper editorial, user-named brand */
   :root { --muted: var(--mut); --err: #b42318; --on-acc: #fffdf9; --qr-bg: #fffdf9; --bar-h: 52px; }
   @media (prefers-color-scheme: dark) { :root { --err: #ff8b7a; --on-acc: #101413; } }
+  html, body { overflow-x:clip; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
-  .bar { display:flex; align-items:center; gap:16px; padding:12px 16px; flex-wrap:wrap;
-         max-width:720px; margin:0 auto; }
-  .brand { display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); }
+  .bar { display:flex; align-items:center; gap:12px; padding:12px 20px; flex-wrap:wrap;
+         max-width:1020px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:2px; text-decoration:none; color:var(--ink); }
+  .brand:hover { text-decoration:none; }
   .brand .mark svg { width:26px; height:26px; color:var(--acc); display:block; }
-  .wordmark { font:700 16px system-ui, sans-serif; color:var(--ink); }
-  nav.nav { display:flex; gap:12px; flex-wrap:wrap; margin-left:auto; }
-  nav.nav a { color:var(--acc); text-decoration:none; font:600 14px/1 system-ui, sans-serif; }
-  nav.nav a:hover { text-decoration:underline; }
+  .wordmark { font:700 19px/1.2 var(--display), Georgia, serif; letter-spacing:-.01em; color:var(--ink); }
+  nav.nav { display:flex; gap:4px; flex-wrap:wrap; margin-left:auto; align-items:center; }
+  nav.nav a { color:var(--mut); text-decoration:none; font-size:14px;
+              padding:8px 12px; border-radius:8px; }
+  nav.nav a:hover { color:var(--ink); background:var(--acc-soft); text-decoration:none; }
   .chip { display:inline-block; font:12px/1 system-ui,sans-serif; border:1px solid var(--line);
-          border-radius:999px; padding:8px 12px; color:var(--muted); margin:0; }
+          border-radius:999px; padding:8px 12px; color:var(--mut); margin:0; background:var(--card); }
   .skip { position:absolute; left:-9999px; }
   .skip:focus { left:8px; top:8px; z-index:20; background:var(--card); color:var(--ink);
                 padding:8px 12px; border:1px solid var(--line); border-radius:8px; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.55 Georgia, 'Times New Roman', serif; }
-  main { max-width: 720px; margin:0 auto; padding:24px 16px 96px; }
-  h1 { font-size:26px; margin:16px 0 4px; }
-  h2 { font-size:19px; margin:0 0 4px; }
-  .sub { color:var(--muted); font-size:14px; margin:0 0 20px; }
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  main { max-width: 720px; margin:0 auto; padding:24px 20px 96px; }
+  h1, h2 { font-family:var(--display), Georgia, serif; letter-spacing:-.015em;
+           text-wrap:balance; }
+  h1 { font-size:clamp(30px,4.6vw,38px); line-height:1.08; margin:16px 0 8px; }
+  h2 { font-size:21px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14.5px; margin:0 0 20px; max-width:66ch; }
   .card { background:var(--card); border:1px solid var(--line);
-          border-radius:12px; padding:20px; margin:0 0 16px; }
+          border-radius:12px; padding:20px; margin:0 0 16px; box-shadow:var(--shadow); }
   .intro { font-size:14px; color:var(--muted); margin:0 0 16px; }
   fieldset { border:0; padding:0; margin:0 0 20px; }
   .q { margin:0 0 20px; }
@@ -65,14 +72,13 @@
     cursor:default; filter:none; transform:none; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
   button.ghost { background:transparent; color:var(--acc);
-    border:1px solid var(--line); }
+    border:1px solid var(--acc); }
   .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; align-items:center; }
   .qr { width:96px; height:96px; display:block; background:var(--qr-bg);
     border:1px solid var(--line); border-radius:8px; padding:4px;
-    margin:16px 0 0 auto; }
+    float:right; margin:0 0 12px 16px; }
+  .pick .btns { clear:right; }
   .trust { font-size:13px; color:var(--muted); text-align:center; margin:20px 0 0; }
-  footer nav { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
-  footer a { color:var(--acc); }
   .err { color:var(--err); font-size:14px; margin:12px 0 0; }
   .done { text-align:center; padding:32px 20px; }
   .done h2 { font-size:22px; }
@@ -89,11 +95,19 @@
   .pick:hover { border-color: var(--acc); }
   .pick > a { display:block; text-decoration:none; color:inherit; }
   .pick .btns { margin-top:12px; }
-  .pick strong { display:block; font-size:19px; color:var(--acc); }
-  .pick span { color:var(--muted); font-size:14px; }
+  .pick strong { display:block; font:600 19px/1.3 var(--display), Georgia, serif;
+    letter-spacing:-.01em; color:var(--ink); margin:4px 0; }
+  .pick span { color:var(--muted); font-size:14.5px; }
   table { border-collapse:collapse; width:100%; font-size:13px;
           font-family:ui-monospace, Menlo, monospace; }
-  th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; }
+  th { font:600 12px/1.2 system-ui, sans-serif; color:var(--muted);
+       background:var(--code); border-bottom:1px solid var(--line); padding:8px; text-align:left; }
+  td { border-bottom:1px solid var(--line); padding:8px; text-align:left; }
+  .foot { border-top:1px solid var(--line); margin-top:48px; padding:36px 0 48px;
+          color:var(--muted); font-size:13.5px; }
+  .foot div { max-width:1020px; margin:0 auto; padding:0 20px; }
+  .foot p { margin:4px 0; }
+  .foot a { color:var(--acc); }
   .routes { display:grid; gap:12px; margin-top:8px; }
   .routes .card { display:flex; gap:12px; align-items:baseline; padding:16px 20px; }
   .routes .card p { margin:0; font-size:14px; color:var(--muted); }
@@ -120,11 +134,11 @@
   <div id="app"><p>Loading the survey…</p></div>
   <p class="trust">Respondents are never asked to sign in; responses stay anonymous
   unless your institution opts into identity pairing.</p>
-  <footer>Instrument: CURE survey (Lopatto/Jaworski, Grinnell College),
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
-  Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-  Morgan State University. Build 20261220a.</footer>
 </main>
+<footer class="foot"><div><p>Instrument: CURE survey (Lopatto/Jaworski, Grinnell College),
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+<p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
+Morgan State University. Build 20261220b.</p></div></footer>
 <script>
 "use strict";
 (function () {
@@ -199,8 +213,8 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
     <p class="sub">${termLine}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
     <div class="pick">
       <strong>Pre-survey</strong>
-      <span>At the start of the course — before the first module.</span>
       <img class="qr" src="qr/qr-pre.png" alt="QR code for the in-app pre survey" width="96" height="96">
+      <span>At the start of the course — before the first module.</span>
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the pre form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the pre survey form file into your own Google Drive">Copy the Pre Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_PRE}','_blank','noopener')" title="Opens the published Google Form respondent view (pre) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the pre survey">Open Google form (pre)</button>
@@ -209,8 +223,8 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
     </div>
     <div class="pick">
       <strong>Post-survey</strong>
-      <span>At the end of the course — after the last module.</span>
       <img class="qr" src="qr/qr-post.png" alt="QR code for the in-app post survey" width="96" height="96">
+      <span>At the end of the course — after the last module.</span>
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the post form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the post survey form file into your own Google Drive">Copy the Post Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_POST}','_blank','noopener')" title="Opens the published Google Form respondent view (post) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the post survey">Open Google form (post)</button>
