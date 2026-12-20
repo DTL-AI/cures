@@ -178,6 +178,10 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   reports a 15-pair matched analysis).
 - Where a source publishes only post-course means, report within-course comparisons
   descriptively or with matched tests.
+- Course-element `pre_mean` is an incoming-experience rating and `post_mean` a
+  post-course rating on parallel 5-point scales, so a course-element post-minus-pre
+  difference is a change-of-construct difference, not a pure change score; per-file
+  YAMLs carry the exact scale wording each administration used.
 
 ## Contributing
 
@@ -207,7 +211,7 @@ them in your own repository/DOI (see CONTRIBUTING.md).
 | Version | Date | Contents | DOI |
 |---|---|---|---|
 | v1.0.0 | 2026-12-16 | Initial release: national benchmark + Yan comparator, shared schema | [10.5281/zenodo.25313232](https://doi.org/10.5281/zenodo.25313232) |
-| main (unreleased) | 2026-12-18 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/`; portal split into ecosystem home + dataset portal | next release (v1.1.0) |
+| main (unreleased) | 2026-12-19 | +6 administrations (Loyola, national 2014–15, MCC, Allegheny ×2, Morgan CE CURE); all files unified under `data/`; portal split into ecosystem home + dataset portal; uniform `pre_mean`/`post_mean` measure names and per-file construct notes | next release (v1.1.0) |
 
 This repository was created as `cure-survey-benchmark-data`; GitHub redirects the old
 name to [`DTL-AI/cures`](https://github.com/DTL-AI/cures).
