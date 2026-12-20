@@ -13,7 +13,8 @@
 <link rel="icon" href="../brand/nodearc_favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
-  :root { --muted: var(--mut); --err: #b42318; --on-acc: #fffdf9; }
+/* Hallmark · posture: restrained · modes: light+dark · nav: sticky top bar, brand + page links · footer: muted license paragraph · hero: pre/post picker cards, instructor routes below · surface: paper · theme: CURESuite warm-paper editorial, user-named brand */
+  :root { --muted: var(--mut); --err: #b42318; --on-acc: #fffdf9; --qr-bg: #fffdf9; --bar-h: 52px; }
   @media (prefers-color-scheme: dark) { :root { --err: #ff8b7a; --on-acc: #101413; } }
   header { border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
   .bar { display:flex; align-items:center; gap:16px; padding:12px 16px; flex-wrap:wrap;
@@ -40,12 +41,12 @@
           border-radius:12px; padding:20px; margin:0 0 16px; }
   .intro { font-size:14px; color:var(--muted); margin:0 0 16px; }
   fieldset { border:0; padding:0; margin:0 0 20px; }
-  .q { margin:0 0 18px; }
-  .q-text { font-weight:600; font-size:15px; margin:0 0 6px; }
-  .opts { display:flex; flex-wrap:wrap; gap:6px; }
-  .opts label { display:inline-flex; align-items:center; gap:6px; cursor:pointer;
-    font:13px/1.3 ui-monospace, Menlo, monospace; border:1px solid var(--line);
-    border-radius:6px; padding:8px 10px; background:var(--bg); }
+  .q { margin:0 0 20px; }
+  .q-text { font-weight:600; font-size:15px; margin:0 0 8px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opts label { display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    font:13px/1.3 system-ui, sans-serif; border:1px solid var(--line);
+    border-radius:6px; padding:8px 12px; background:var(--bg); }
   .opts input { accent-color: var(--acc); margin:0; }
   .opts label:hover { border-color: var(--acc); }
   .opts label:active { transform: translateY(1px); }
@@ -54,34 +55,37 @@
   .anchors { display:flex; justify-content:space-between; font-size:12px;
              color:var(--muted); margin:0 0 4px; }
   textarea, input[type=text] { width:100%; font:inherit; font-size:15px;
-    padding:10px; border:1px solid var(--line); border-radius:8px;
+    padding:12px; border:1px solid var(--line); border-radius:8px;
     background:var(--bg); color:var(--ink); }
   button { font:600 15px/1 system-ui, sans-serif; border:0; border-radius:8px;
-    padding:12px 18px; background:var(--acc); color:var(--on-acc); cursor:pointer; }
+    padding:12px 20px; background:var(--acc); color:var(--on-acc); cursor:pointer; }
   button:hover { filter:brightness(1.08); }
   button:active { transform: translateY(1px); }
-  button:focus-visible, a:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  button:disabled { background:var(--line); color:var(--muted); border:1px solid var(--line);
+    cursor:default; filter:none; transform:none; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
   button.ghost { background:transparent; color:var(--acc);
     border:1px solid var(--line); }
-  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; align-items:center; }
-  .qr { width:96px; height:96px; margin-left:auto; background:#fff;
-    border:1px solid var(--line); border-radius:8px; padding:4px; }
-  .trust { font-size:13px; color:var(--muted); text-align:center; margin:18px 0 0; }
-  footer nav { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+  .qr { width:96px; height:96px; display:block; background:var(--qr-bg);
+    border:1px solid var(--line); border-radius:8px; padding:4px;
+    margin:16px 0 0 auto; }
+  .trust { font-size:13px; color:var(--muted); text-align:center; margin:20px 0 0; }
+  footer nav { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
   footer a { color:var(--acc); }
-  .err { color:var(--err); font-size:14px; margin:10px 0 0; }
+  .err { color:var(--err); font-size:14px; margin:12px 0 0; }
   .done { text-align:center; padding:32px 20px; }
   .done h2 { font-size:22px; }
   code.file { font:12px/1.5 ui-monospace, Menlo, monospace; word-break:break-all; }
   .consent { font-size:14px; }
-  .consent label { display:flex; gap:10px; align-items:flex-start; margin-top:14px;
+  .consent label { display:flex; gap:12px; align-items:flex-start; margin-top:16px;
     font-size:14px; cursor:pointer; }
-  .progress { position:sticky; top:0; z-index:5; background:var(--bg);
-    padding:10px 0; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--muted);
+  .progress { position:sticky; top:var(--bar-h); z-index:4; background:var(--bg);
+    padding:12px 0; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--muted);
     border-bottom:1px solid var(--line); margin-bottom:16px; display:none; }
   footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
   .pick { display:block; text-decoration:none; color:var(--ink); background:var(--card);
-    border:1px solid var(--line); border-radius:12px; padding:20px; margin:0 0 14px; }
+    border:1px solid var(--line); border-radius:12px; padding:20px; margin:0 0 16px; }
   .pick:hover { border-color: var(--acc); }
   .pick > a { display:block; text-decoration:none; color:inherit; }
   .pick .btns { margin-top:12px; }
@@ -89,7 +93,13 @@
   .pick span { color:var(--muted); font-size:14px; }
   table { border-collapse:collapse; width:100%; font-size:13px;
           font-family:ui-monospace, Menlo, monospace; }
-  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; }
+  .routes { display:grid; gap:12px; margin-top:8px; }
+  .routes .card { display:flex; gap:12px; align-items:baseline; padding:16px 20px; }
+  .routes .card p { margin:0; font-size:14px; color:var(--muted); }
+  .routes .card b { color:var(--ink); }
+  .routes .step { font:600 13px/1.4 system-ui, sans-serif; color:var(--acc);
+    white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -113,7 +123,7 @@
   <footer>Instrument: CURE survey (Lopatto/Jaworski, Grinnell College),
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
   Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-  Morgan State University. Build 20261219a.</footer>
+  Morgan State University. Build 20261220a.</footer>
 </main>
 <script>
 "use strict";
@@ -181,33 +191,57 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
   const COPY_POST = "https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy";
   const VIEW_PRE = "https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform";
   const VIEW_POST = "https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform";
+  const name = COURSE === "demo" ? "CURE course survey"
+    : esc(COURSE.replace(/[-_]/g, " ")) + " course survey";
+  const termLine = (TERM && TERM !== "term") ? esc(TERM) : "Configure yours below, or preview either form as a respondent";
   document.getElementById("app").innerHTML = `
-    <h1>${esc(COURSE.replace(/[-_]/g, " "))} course survey</h1>
-    <p class="sub">${esc(TERM)}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
+    <h1>${name}</h1>
+    <p class="sub">${termLine}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
     <div class="pick">
       <strong>Pre-survey</strong>
       <span>At the start of the course — before the first module.</span>
+      <img class="qr" src="qr/qr-pre.png" alt="QR code for the in-app pre survey" width="96" height="96">
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the pre form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the pre survey form file into your own Google Drive">Copy the Pre Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_PRE}','_blank','noopener')" title="Opens the published Google Form respondent view (pre) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the pre survey">Open Google form (pre)</button>
         <button type="button" class="ghost" onclick="location.href='${link("pre")}'" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the pre survey">Open in-app form (pre)</button>
-        <img class="qr" src="qr/qr-pre.png" alt="QR code for the in-app pre survey" width="96" height="96">
       </div>
     </div>
     <div class="pick">
       <strong>Post-survey</strong>
       <span>At the end of the course — after the last module.</span>
+      <img class="qr" src="qr/qr-post.png" alt="QR code for the in-app post survey" width="96" height="96">
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the post form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the post survey form file into your own Google Drive">Copy the Post Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_POST}','_blank','noopener')" title="Opens the published Google Form respondent view (post) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the post survey">Open Google form (post)</button>
         <button type="button" class="ghost" onclick="location.href='${link("post")}'" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the post survey">Open in-app form (post)</button>
-        <img class="qr" src="qr/qr-post.png" alt="QR code for the in-app post survey" width="96" height="96">
       </div>
     </div>
     <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
     The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
     the Open Google form buttons open the respondent view a student would see; the Open in-app form
-    buttons run the browser-app collection route on this site.</p>`;
+    buttons run the browser-app collection route on this site.</p>
+    <h2>Running your own administration</h2>
+    <div class="routes">
+      <div class="card"><span class="step">1 · Choose a route</span>
+        <p><b>Google Forms:</b> duplicate the forms with the Copy buttons above; responses
+        land in your own response sheet. If the copy prompt fails on your account, rebuild
+        both forms from the published spec with the Apps Script builder
+        (<code class="file">survey/tools/build_form_appsscript.gs</code>), about five minutes
+        each; <a href="https://github.com/DTL-AI/cures/blob/main/docs/survey/FORM-TEMPLATE-ROUTE.md">the build routes guide</a>
+        covers MS Forms as a third option. <b>Or the in-app form:</b> the Open in-app form
+        buttons above need no Google account; responses export as JSON from the
+        <code class="file">?admin=1</code> view (kiosk mode: <code class="file">?kiosk=1</code>).</p></div>
+      <div class="card"><span class="step">2 · Put the link in front of students</span>
+        <p>Post a responder link (or the QR codes above) in your LMS at the start of the
+        course and again at the end. The two halves match through the linking sentence,
+        so names never have to be collected. <a href="https://github.com/DTL-AI/cures/blob/main/docs/survey/LINKS.md">Live links and setup notes</a>.</p></div>
+      <div class="card"><span class="step">3 · Publish the aggregates (optional)</span>
+        <p>At term end, contribute your aggregate tables back to the <a href="../dataset/">public dataset</a>
+        by pull request; <a href="https://github.com/DTL-AI/cures/blob/main/CONTRIBUTING.md">the contributing guide</a>
+        lists the checks, and each administration gets credit and a DOI. Only aggregates
+        ever leave your spreadsheet. <a href="https://github.com/DTL-AI/cures/blob/main/docs/survey/GOOGLE-SHEET-SETUP.md">Sheet collector setup</a>.</p></div>
+    </div>`;
   return;
 }
 
