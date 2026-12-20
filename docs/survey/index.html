@@ -47,7 +47,10 @@
   body { margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
          -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
-  main { max-width: 720px; margin:0 auto; padding:24px 20px 96px; }
+  main { max-width: 1020px; margin:0 auto; padding:24px 20px 96px; }
+  /* respondents read a column; the landing and admin fill the portal width */
+  #app:not(:has(.pick)) { max-width: 760px; margin:0 auto; }
+  .mark { display:inline-flex; width:26px; height:26px; color:var(--ink); }
   h1, h2 { font-family:var(--display), Georgia, serif; letter-spacing:-.015em;
            text-wrap:balance; }
   h1 { font-size:clamp(38px,6vw,52px); line-height:1.08; margin:12px 0 12px; }
@@ -147,10 +150,11 @@
 <footer class="foot"><div><p><a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>: CURE survey (Lopatto/Jaworski, Grinnell College),
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-Morgan State University. Build 20261220c.</p></div></footer>
+Morgan State University. Build 20261220d.</p></div></footer>
 <script>
 "use strict";
 (function () {
+const MARK_HTML = '<span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span>';
 // ---------- config from URL ----------
 const P = new URLSearchParams(location.search);
 const FORM = P.get("form") === "post" ? "post" : "pre";          // pre | post
@@ -218,7 +222,7 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
     : esc(COURSE.replace(/[-_]/g, " ")) + " course survey";
   const termLine = (TERM && TERM !== "term") ? esc(TERM) : "Configure yours below, or preview either form as a respondent";
   document.getElementById("app").innerHTML = `
-    <h1>${name}</h1>
+    <h1>${MARK_HTML}${name}</h1>
     <p class="sub">${termLine}${EXT ? " · " + esc(EXT.replace(/.json$/i, "")) : ""}</p>
     <div class="pick">
       <strong>Pre-survey</strong>
@@ -310,7 +314,7 @@ function render(core, ext) {
   const stem = Object.assign({}, core.stem_intent, ext.stem_intent || {});
 
   app.innerHTML = "";
-  app.appendChild($(`<h1>${FORM === "post" ? "Post-course" : "Pre-course"} CURE survey</h1>
+  app.appendChild($(`<h1>${MARK_HTML}${FORM === "post" ? "Post-course" : "Pre-course"} CURE survey</h1>
     <p class="sub">${esc(courseName)} · ${esc(TERM)}</p>`));
 
   if (!(ext.consent_opt_out === true)) {
