@@ -69,8 +69,8 @@
         "post_gain_sd",
         "post_mean",
         "post_sd",
-        "pre_experience_mean",
-        "pre_experience_sd"
+        "pre_mean",
+        "pre_sd"
       ]
     },
     "declared_major_post": {

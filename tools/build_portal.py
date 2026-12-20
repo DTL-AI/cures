@@ -152,7 +152,7 @@ def chart_panels(by_src, reg):
     if rows:
         panels.append(("Attitudes: pre &rarr; post mean, by source (0-5)",
                        hbar_svg(rows, [("pre", .5), ("post", .95)])))
-    rows = per_source_pair("course_elements", "pre_experience_mean", "post_mean")
+    rows = per_source_pair("course_elements", "pre_mean", "post_mean")
     if rows:
         panels.append(("Course elements: pre-existing experience &rarr; post-course rating (0-5)",
                        hbar_svg(rows, [("pre-exp", .5), ("post", .95)])))
@@ -205,7 +205,7 @@ SECNAMES = {"attitudes": "Attitudes toward science",
             "overall": "Course overall",
             "degree_aspirations": "Degree aspirations"}
 MEAS_NAME = {"post_mean": "post", "pre_mean": "pre",
-             "pre_experience_mean": "pre",  # MCC course-elements pre-course availability:
+             "pre_mean": "pre",  # MCC course-elements pre-course availability:
                                             # the source's own pre time point (see portal note)
              "post_gain_mean": "post",  # legacy name = post-course rating (course elements)
              "cure_mean": "post",       # benchmark learning-gains CURE-cohort mean: the same
@@ -348,7 +348,7 @@ def fill(template, by_src, src_order, reg, yamls, src_files):
         return "n/c"
     bcols = [("attitudes", "attitudes pre", ["pre_mean"]),
              ("attitudes", "attitudes post", ["post_mean"]),
-             ("course_elements", "elements pre-exp", ["pre_experience_mean"]),
+             ("course_elements", "elements pre-exp", ["pre_mean"]),
              ("course_elements", "elements post", ["post_mean"]),
              ("learning_gains", "learning gains", ["cure_mean", "post_mean"]),
              ("overall", "overall post", ["post_mean"])]

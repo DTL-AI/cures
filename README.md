@@ -133,7 +133,7 @@ Side-by-side comparison is a filter/join: match on `section` + `item_key`, pivot
   administrations map here; canonical vocabulary in
   [`dictionary/items.json`](dictionary/items.json)); empty for source-only blocks.
 - `measure`: the real name of the number in `value`. Common ones:
-  `pre_mean`/`post_mean` (attitudes); `pre_experience_mean`/`post_mean` (course
+  `pre_mean`/`post_mean` (attitudes); `pre_mean`/`post_mean` (course
   elements — pre is prior experience, post is the post-course rating; the legacy
   `post_gain_mean` name meant the same post-course rating and now maps to
   `post_mean`); `cure_mean`/`sure_mean` (benchmark
