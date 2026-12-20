@@ -12,8 +12,6 @@ are identical apart from the form name:
 - Pre `/copy`: https://docs.google.com/forms/d/1X-poEnvTFYNQOXPkDMXQtq4e2LjwxR_tQS7VoFgueZY/copy
 - Post `/copy`: https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy
 
-![Instructor landing page: the pre/post copy hub an instructor reaches first](../docs/survey/guides/survey-landing-page.png)
-
 ![Copy prompt, pre form](../docs/survey/guides/copy-prompt-pre.png)
 ![Copy prompt, post form](../docs/survey/guides/copy-prompt-post.png)
 
