@@ -1,0 +1,53 @@
+name: Data correction
+description: A number, label, or provenance note in a published administration is wrong
+title: "[correction] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corrections are contributions, not accusations. If you contributed the
+        administration yourself, you can skip the evidence field.
+  - type: input
+    id: source
+    attributes:
+      label: Which administration?
+      description: Source name as it appears in the portal (or the file name stem in data/).
+      placeholder: "e.g. morgan_cure_2026"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Section / item_key / measure, and what the entry currently says.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is the correct value or note?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Published source, instrument, or collection record the correction comes from (cite with DOI/URL if published).
+    validations:
+      required: false
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your relation to this data
+      options:
+        - I contributed this administration
+        - I am a co-author or colleague of the contributor
+        - I am an unrelated reader
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Corrections to a released Zenodo version ship as a new version with a
+        fresh DOI; the released version stays citable as the historical record.

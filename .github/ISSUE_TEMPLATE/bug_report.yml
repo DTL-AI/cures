@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the dataset portal, website, survey app, or tooling is broken
+title: "[bug] "
+labels: [bug]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: What is broken?
+      options:
+        - Dataset portal (dtl-ai.github.io/cures/dataset)
+        - Ecosystem home or community page
+        - Survey collection app / Google Forms route
+        - Validation or build tooling (tools/)
+        - CI or the portal-regeneration workflow
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the page URL (with query string if a view is involved) and, if data looks wrong, the source name and row you expected.
+      placeholder: |
+        On the Compare view, selecting Morgan State CURE 2026 shows n = 0 for
+        block B items instead of the matched-pair count.
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Browser and OS
+      description: Only if display-related; not needed for data or tooling bugs.
+      placeholder: "e.g. Safari 26 on macOS 26.6, light mode"
+    validations:
+      required: false

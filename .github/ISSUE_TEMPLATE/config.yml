@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/DTL-AI/cures/discussions
+    about: Ask anything about the dataset, the survey instruments, or contributing. Start here if unsure.
+  - name: Contributing guide
+    url: https://github.com/DTL-AI/cures/blob/main/CONTRIBUTING.md
+    about: How to package an administration, mapping rules, and what review checks.
+  - name: Community page
+    url: https://dtl-ai.github.io/cures/community/
+    about: Ways to contribute, how credit works, who contributes today.
+  - name: Security or private data concern
+    url: https://github.com/DTL-AI/cures/security-policy
+    about: Vulnerabilities and data-privacy issues are handled privately, not as public issues.
