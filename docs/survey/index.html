@@ -22,8 +22,8 @@
   html, body { overflow-x:clip; }
   header { border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5;
            background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); }
-  .bar { display:flex; align-items:center; gap:16px; padding:12px 20px; flex-wrap:wrap;
-         max-width:1020px; margin:0 auto; }
+  .bar { display:flex; align-items:center; gap:16px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; }
+  .wrap { max-width:1020px; margin:0 auto; padding-left:20px; padding-right:20px; }
   .brand { display:flex; align-items:center; gap:2px; text-decoration:none; color:var(--ink); }
   .brand:hover { text-decoration:none; }
   .brand .mark svg { width:26px; height:26px; color:var(--acc); display:block; }
@@ -133,8 +133,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar">
-<a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
+<header><div class="wrap bar"> <a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
 <span class="chip" id="chip">course survey</span>
 <nav class="nav" aria-label="CURESuite">
 <a href="../">Ecosystem</a>
@@ -153,7 +152,7 @@
 <footer class="foot"><div><p><a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>: CURE survey (Lopatto/Jaworski, Grinnell College),
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-Morgan State University. Build 20261220l.</p></div></footer>
+Morgan State University. Build 20261220m.</p></div></footer>
 <script>
 "use strict";
 (function () {
