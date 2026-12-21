@@ -102,6 +102,7 @@
   .progress { position:sticky; top:var(--bar-h); z-index:4; background:var(--bg);
     padding:12px 0; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--muted);
     border-bottom:1px solid var(--line); margin-bottom:16px; display:none; }
+  .progress .pin { display:block; max-width:760px; margin:0 auto; }
   footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
   .pick { display:block; text-decoration:none; color:var(--ink); background:var(--card);
     border:1px solid var(--line); border-radius:12px; padding:20px; margin:0 0 16px;
@@ -152,7 +153,7 @@
 <footer class="foot"><div><p><a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>: CURE survey (Lopatto/Jaworski, Grinnell College),
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-Morgan State University. Build 20261220k.</p></div></footer>
+Morgan State University. Build 20261220l.</p></div></footer>
 <script>
 "use strict";
 (function () {
@@ -354,7 +355,7 @@ function render(core, ext) {
     let nFields = 0, nDone = 0;
     const prog = document.getElementById("progress");
     prog.style.display = "block";
-    const upd = () => { prog.textContent = `${nDone} / ${nFields} answered`; };
+    const upd = () => { prog.innerHTML = `<span class="pin">${nDone} / ${nFields} answered</span>`; };
 
     const fieldsets = [];
     const addScale = (secKey, sec, items) => {
