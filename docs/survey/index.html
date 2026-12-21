@@ -150,7 +150,7 @@
 <footer class="foot"><div><p><a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>: CURE survey (Lopatto/Jaworski, Grinnell College),
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-Morgan State University. Build 20261220h.</p></div></footer>
+Morgan State University. Build 20261220i.</p></div></footer>
 <script>
 "use strict";
 (function () {
@@ -167,6 +167,12 @@ const COLLECT = P.get("collect") || null;   // URL override for testing; specs u
 const DEMO = P.get("demo") === "1";         // preview flag: stores locally as usual; sends only if a collect URL is present
 const FORMSET = P.get("form");              // absent -> pick-your-mode landing
 const chipEl = document.getElementById("chip");
+if (FORMSET && !ADMIN) {
+  const navEl = document.querySelector("header nav.nav");
+  if (navEl) navEl.remove();
+  const brandEl = document.querySelector("header .brand");
+  if (brandEl) { brandEl.removeAttribute("href"); brandEl.style.pointerEvents = "none"; }
+}
 if (chipEl) chipEl.textContent = DEMO ? "demo preview"
   : (TERM && TERM !== "term" ? TERM : "course survey");
 const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
@@ -231,7 +237,7 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_PRE}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the pre form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the pre survey form file into your own Google Drive">Copy the Pre Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_PRE}','_blank','noopener')" title="Opens the published Google Form respondent view (pre) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the pre survey">Open Google form (pre)</button>
-        <button type="button" class="ghost" onclick="location.href='${link("pre")}'" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the pre survey">Open in-app form (pre)</button>
+        <button type="button" class="ghost" onclick="window.open('${link("pre")}','_blank','noopener')" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the pre survey">Open in-app form (pre)</button>
       </div>
     </div>
     <div class="pick">
@@ -241,13 +247,13 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
       <div class="btns">
         <button type="button" onclick="window.open('${COPY_POST}','_blank','noopener')" title="Opens Google's make-a-copy prompt for the post form file; the duplicate lands in your own Drive (signed-in account; form file shared to anyone-viewer)" aria-label="Copy the post survey form file into your own Google Drive">Copy the Post Survey</button>
         <button type="button" class="ghost" onclick="window.open('${VIEW_POST}','_blank','noopener')" title="Opens the published Google Form respondent view (post) — what a student with the link sees" aria-label="Open the published Google Form respondent view for the post survey">Open Google form (post)</button>
-        <button type="button" class="ghost" onclick="location.href='${link("post")}'" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the post survey">Open in-app form (post)</button>
+        <button type="button" class="ghost" onclick="window.open('${link("post")}','_blank','noopener')" title="Opens the in-app respondent view — browser-app collection route, no Google account needed" aria-label="Open the in-app browser respondent view for the post survey">Open in-app form (post)</button>
       </div>
     </div>
     <p class="sub">If you already answered one of these, take the other one and reuse the same linking sentence.
     The Copy buttons open Google's make-a-copy prompt (signed-in account; form file shared to anyone-viewer);
     the Open Google form buttons open the respondent view a student would see; the Open in-app form
-    buttons run the browser-app collection route on this site.</p>
+    buttons open the browser-app collection route in a new tab.</p>
     <h2>Running your own administration</h2>
     <div class="routes">
       <div class="card"><span class="step">1 · Choose a route</span>
