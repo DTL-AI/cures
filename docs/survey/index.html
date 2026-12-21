@@ -134,7 +134,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"> <a class="brand" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="65.95" cy="20.09" r="7.6" fill="currentColor"/><circle cx="44.39" cy="17.89" r="7.6" fill="currentColor"/><circle cx="26.11" cy="29.53" r="7.6" fill="currentColor"/><circle cx="19.00" cy="50.00" r="7.6" fill="#ff6a1f"/><circle cx="26.11" cy="70.47" r="7.6" fill="currentColor"/><circle cx="44.39" cy="82.11" r="7.6" fill="currentColor"/><circle cx="65.95" cy="79.91" r="7.6" fill="currentColor"/></svg></span><span class="wordmark">CURESuite</span></a>
-<span class="chip" id="chip">course survey</span>
+<span class="chip" id="chip">Course Survey</span>
 <nav class="nav" aria-label="CURESuite">
 <a href="../">Ecosystem</a>
 <a href="../dataset/">Dataset</a>
@@ -152,7 +152,7 @@
 <footer class="foot"><div><p><a href="https://sure.sites.grinnell.edu/cure-survey/">Instrument</a>: CURE survey (Lopatto/Jaworski, Grinnell College),
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Part of the CURESuite ecosystem, Digital Intelligence Engineering Lab (DTL-AI),
-Morgan State University. Build 20261220m.</p></div></footer>
+Morgan State University. Build 20261220n.</p></div></footer>
 <script>
 "use strict";
 (function () {
@@ -176,8 +176,8 @@ if (FORMSET && !ADMIN) {
   if (brandEl) { brandEl.removeAttribute("href"); brandEl.style.pointerEvents = "none"; }
   document.querySelectorAll("footer.foot a").forEach(a => a.replaceWith(document.createTextNode(a.textContent)));
 }
-if (chipEl) chipEl.textContent = DEMO ? "demo preview"
-  : (TERM && TERM !== "term" ? TERM : "course survey");
+if (chipEl) chipEl.textContent = DEMO ? "Demo preview"
+  : (TERM && TERM !== "term" ? TERM : "Course Survey");
 const STORE = `curesuite_${COURSE}_${TERM.replace(/\s+/g, "_")}`;
 
 const $ = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
@@ -199,7 +199,7 @@ if (ADMIN) {
   const n = { pre: 0, post: 0 };
   all.forEach((r) => { n[r.form] = (n[r.form] || 0) + 1; });
   const app = document.getElementById("app");
-  app.innerHTML = `<h1>Collection admin</h1>
+  app.innerHTML = `<h1>Collection Admin</h1>
     <p class="sub">${esc(COURSE)} · ${esc(TERM)} · browser ${KIOSK ? "kiosk" : "device"} storage · ${all.length} response(s) stored (pre ${n.pre || 0}, post ${n.post || 0})</p>`;
   if (!all.length) { app.appendChild($(`<div class="card"><p>No responses stored in this browser yet. Students fill this form on this device when opened with <code class="file">?kiosk=1</code>, or export their own response files.</p></div>`)); }
   else {
@@ -227,8 +227,8 @@ if (FORMSET !== "pre" && FORMSET !== "post") {
   const COPY_POST = "https://docs.google.com/forms/d/1nR4k_opGgQU8gyyRISXy6Rz_E2sP_3HRyWdvyiNw5zM/copy";
   const VIEW_PRE = "https://docs.google.com/forms/d/e/1FAIpQLSf_2wYaFHH1RtZEoXpElUGFXA0epYqb7QnlLT4udm-3TSekqQ/viewform";
   const VIEW_POST = "https://docs.google.com/forms/d/e/1FAIpQLSej0lLJSsiuXFbTYNeXMh_DGZ5EasbDvT0k7qg6bWnTEJkhew/viewform";
-  const name = COURSE === "demo" ? "CURE course survey"
-    : esc(COURSE.replace(/[-_]/g, " ")) + " course survey";
+  const name = COURSE === "demo" ? "CURE Course Survey"
+    : esc(COURSE.replace(/[-_]/g, " ")) + " Course Survey";
   const termLine = (TERM && TERM !== "term") ? esc(TERM) : "Configure yours below, or preview either form as a respondent";
   document.getElementById("app").innerHTML = `
     <h1>${MARK_HTML}${name}</h1>
@@ -323,7 +323,7 @@ function render(core, ext) {
   const stem = Object.assign({}, core.stem_intent, ext.stem_intent || {});
 
   app.innerHTML = "";
-  app.appendChild($(`<h1>${MARK_HTML}${FORM === "post" ? "Post-course" : "Pre-course"} CURE survey</h1>
+  app.appendChild($(`<h1>${MARK_HTML}${FORM === "post" ? "Post-Course" : "Pre-Course"} CURE Survey</h1>
     <p class="sub">${esc(courseName)} · ${esc(TERM)}</p>`));
 
   if (!(ext.consent_opt_out === true)) {
